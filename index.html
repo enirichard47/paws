@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>DIAMONDPAWS ($PAWS) | Strongest Pack on Solana</title>
+    <link rel="icon" type="image/png" href="images/paws.jpg">
+    <link rel="apple-touch-icon" href="images/paws.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Swiper CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #e08010;
+            --accent: #06b6d4;
+            --dark: #0B0A0F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-meme {
+            font-family: 'Bungee', cursive;
+        }
+
+        /* Core Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+            }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .bg-meme-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Lightbox logic */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Nav Link Effects */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .bg-dark {
+            background-color: #0D0D0D !important;
+        }
+
+        [data-typewriter] {
+            white-space: pre-wrap;
+            display: inline-block;
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-[#8b5cf6] selection:text-white overflow-x-hidden relative min-h-screen w-full">
+
+    <!-- Preloader -->
+    <div id="preloader"
+        class="fixed inset-0 bg-[#0B0A0F] z-[100] flex flex-col items-center justify-center transition-all duration-1000 ease-in-out">
+        <div class="relative flex items-center justify-center mb-8">
+            <!-- Elegant SVG Ring -->
+            <svg class="w-48 h-48 animate-[spin_4s_linear_infinite]" viewBox="0 0 100 100">
+                <circle class="text-white/5" stroke-width="2" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" />
+                <circle class="text-[#8b5cf6] transition-all duration-500 ease-out" stroke-width="2" 
+                    stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" stroke="currentColor" 
+                    fill="transparent" r="45" cx="50" cy="50" />
+            </svg>
+            <img src="images/paws.jpg" alt="Loading"
+                class="absolute w-32 h-32 rounded-full border-2 border-white/10 shadow-[0_0_50px_rgba(139,92,246,0.3)]">
+        </div>
+        <div class="overflow-hidden">
+            <h2 id="preloader-text"
+                class="text-sm sm:text-base font-bold text-white tracking-[0.5em] uppercase text-center px-4 opacity-0 transform translate-y-4">
+                Forging Diamond Paws...</h2>
+        </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-3xl px-6 py-4">
+            <div class="flex items-center gap-3">
+                <img src="images/paws.jpg" alt="$PAWS Logo"
+                    class="w-12 h-12 rounded-full border-2 border-[#8b5cf6] shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <span class="text-2xl font-meme tracking-tighter hidden md:block uppercase">$PAWS</span>
+            </div>
+            <div class="hidden lg:flex gap-6 font-bold uppercase text-xs tracking-widest">
+                <a href="#about" class="nav-link text-white hover:text-[#8b5cf6] transition-colors">The Pack</a>
+                <a href="#chart" class="nav-link text-white hover:text-[#8b5cf6] transition-colors">Chart</a>
+                <a href="#mechanics" class="nav-link text-white hover:text-[#8b5cf6] transition-colors">Values</a>
+                <a href="#buy" class="nav-link text-white hover:text-[#8b5cf6] transition-colors">How to Join</a>
+                <a href="#roadmap" class="nav-link text-white hover:text-[#8b5cf6] transition-colors">Roadmap</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://t.me/DiamondPawsToken" target="_blank"
+                    class="bg-meme-gradient px-6 py-2 rounded-full font-meme text-sm hover:scale-105 transition-transform shadow-xl hidden sm:block">
+                    JOIN THE PACK
+                </a>
+                <!-- Hamburger Button -->
+                <button id="mobile-menu-btn"
+                    class="lg:hidden text-white hover:text-[#8b5cf6] focus:outline-none p-2 rounded-lg bg-white/10 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 z-[100] hidden flex-col items-center justify-center gap-8 backdrop-blur-xl transition-opacity opacity-0">
+        <button id="mobile-menu-close"
+            class="absolute top-8 right-8 text-white hover:text-[#8b5cf6] bg-white/10 p-3 rounded-full transition-all hover:scale-110">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <a href="#about"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-[#8b5cf6] transition-colors uppercase">The Pack</a>
+        <a href="#chart"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-[#8b5cf6] transition-colors uppercase">Chart</a>
+        <a href="#mechanics"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-[#8b5cf6] transition-colors uppercase">Values</a>
+        <a href="#buy"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-[#8b5cf6] transition-colors uppercase">How to Join</a>
+        <a href="#roadmap"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-[#8b5cf6] transition-colors uppercase">Roadmap</a>
+        <a href="https://t.me/DiamondPawsToken" target="_blank"
+            class="bg-meme-gradient px-8 py-4 rounded-full font-meme text-xl shadow-xl mt-4 text-center hover:scale-105 transition-transform">
+            JOIN TELEGRAM
+        </a>
+    </div>
+
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-40">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#8b5cf6]/10 via-transparent to-transparent">
+        </div>
+
+        <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center z-10">
+            <div class="text-center lg:text-left">
+                <div
+                    class="inline-block bg-white/10 px-4 py-1 rounded-full text-[#8b5cf6] font-bold text-sm mb-6 border border-[#8b5cf6]/30 uppercase tracking-[0.2em]">
+                    💎🐾 THE STRONGEST PACK ON SOLANA
+                </div>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-meme leading-none mb-6 break-words"
+                    style="word-break: break-word;">
+                    DIAMOND<br><span class="text-[#8b5cf6]">PAWS</span>
+                </h1>
+                <p
+                    class="text-lg md:text-xl font-medium text-gray-300 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed shadow-sm drop-shadow-md text-center lg:text-left">
+                    <span class="block mb-4 text-white font-bold text-2xl md:text-3xl tracking-tight">Hold the line and conquer the moon together.</span>
+                    <span class="opacity-90 block mb-4 border-l-4 border-[#8b5cf6] pl-4 py-1 text-left italic">In a world filled with paper hands, rug pulls, and traders chasing the next shiny thing, the DiamondPaws emerged as a loyal community of believers who refuse to fold under pressure.</span>
+                    Diamond Paws Never Fold.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <a href="https://t.me/DiamondPawsToken" target="_blank">
+                        <button
+                            class="bg-[#8b5cf6] text-white px-10 py-5 rounded-2xl font-meme text-xl hover:bg-white hover:text-black transition-all transform hover:-rotate-1 pulse-glow">JOIN
+                            THE PACK</button>
+                    </a>
+                    <button onclick="document.getElementById('chart').scrollIntoView({behavior: 'smooth'})"
+                        class="glass px-10 py-5 rounded-2xl font-meme text-xl hover:bg-white/10 transition-all transform hover:rotate-1">VIEW
+                        CHART</button>
+                </div>
+                <div class="mt-8 flex flex-col items-center lg:items-start group max-w-full">
+                    <p class="text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-shadow">Official Contract Address (Click to Copy)</p>
+                    <pre class="bg-black/50 p-3 md:p-4 rounded-xl text-[#8b5cf6] font-bold border border-[#8b5cf6]/30 break-all whitespace-pre-wrap text-[0.65rem] md:text-base text-center select-all cursor-pointer hover:bg-[#8b5cf6] hover:text-black transition-colors w-full"
+                        onclick="navigator.clipboard.writeText('TO BE ANNOUNCED'); alert('Contract Address will be announced at launch! Join Telegram to get notified.');">TO BE ANNOUNCED</pre>
+                </div>
+            </div>
+            <div class="relative mt-12 lg:mt-0">
+                <div
+                    class="relative w-full aspect-square rotate-3 float overflow-hidden flex items-center justify-center filter drop-shadow-[0_0_40px_rgba(139,92,246,0.4)] bg-black/20 rounded-[4rem]">
+                    <img src="images/meme1.jpg" alt="$PAWS Hero" class="object-cover w-full h-full rounded-[4rem] border-8 border-white/10">
+                </div>
+                <div
+                    class="absolute -top-10 right-0 sm:-right-10 bg-[#8b5cf6] text-white px-4 py-3 sm:px-6 sm:py-4 rounded-3xl font-meme -rotate-12 shadow-2xl text-xl sm:text-2xl z-20 border-2 border-[#06b6d4]">
+                    DIAMOND HANDS 💎</div>
+                <div
+                    class="absolute -bottom-6 left-0 sm:-left-6 bg-[#e08010] text-black px-4 py-3 sm:px-6 sm:py-4 rounded-3xl font-meme rotate-6 shadow-2xl text-lg sm:text-xl z-20">
+                    NEVER FOLD 🐾</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT / LORE -->
+    <section id="about" class="py-24 bg-white text-black relative overflow-hidden">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 text-center md:text-left">
+                <h2 class="text-4xl sm:text-5xl md:text-7xl font-meme leading-tight break-words">LOST IN THE<br
+                        class="md:hidden"> <span class="text-[#8b5cf6]">SHINY CHAOS?</span></h2>
+                <p class="text-xl font-medium opacity-80 leading-relaxed">
+                    In a world filled with paper hands, rug pulls, and traders chasing the next shiny thing, a pack of fearless holders emerged with one mission: hold the line and conquer the moon together.
+                    <br><br>
+                    These aren't ordinary traders. We are the DiamondPaws — a loyal community of believers who refuse to fold under pressure. Every dip is an opportunity. Every challenge makes the pack stronger. Every holder carries a pair of diamond paws, symbolizing strength, patience, and conviction.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-100 p-6 rounded-3xl text-center border-2 border-black text-black">
+                        <div class="text-4xl mb-2">💎</div>
+                        <div class="font-meme">HOLD</div>
+                    </div>
+                    <div class="bg-gray-100 p-6 rounded-3xl text-center border-2 border-black text-black">
+                        <div class="text-4xl mb-2">🐾</div>
+                        <div class="font-meme">HUNT</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="flex flex-col sm:flex-row gap-8 sm:gap-4 py-8 px-4 justify-center items-center">
+                    <div
+                        class="w-full sm:min-w-[280px] sm:max-w-xs bg-black text-white p-8 rounded-[2rem] sm:-rotate-2 border border-white/10 shadow-2xl relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="text-4xl mb-4 text-[#8b5cf6]">💎</div>
+                        <h4 class="font-meme text-xl mb-2 text-[#8b5cf6]">DIAMOND HANDS</h4>
+                        <p class="text-sm opacity-70 relative z-10 transition-colors group-hover:text-white">No paper hands. No fear. We stand tall through every market fluctuation, holding tight to the line.
+                        </p>
+                    </div>
+                    <div
+                        class="w-full sm:min-w-[280px] sm:max-w-xs bg-[#8b5cf6] text-white p-8 rounded-[2rem] sm:rotate-3 shadow-2xl relative overflow-hidden group hover:scale-105 transition-transform">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tl from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="text-4xl mb-4 relative z-10">🤝</div>
+                        <h4 class="font-meme text-xl mb-2 relative z-10 text-white">COMMUNITY FIRST</h4>
+                        <p class="text-sm font-medium relative z-10">A pack is only as strong as its loyalty. We ride together, hunt opportunities together, and share the success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LIVE CHART & STAT SHAPES -->
+    <section id="chart" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-8xl font-meme mb-4">THE CHART</h2>
+                <p class="text-xl font-bold opacity-90 uppercase tracking-widest text-[#8b5cf6]">Tracking the journey to the moon
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass p-8 rounded-3xl border-b-4 border-[#8b5cf6] hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">Market Cap</p>
+                    <h3 id="stat-mcap" class="text-3xl font-meme text-[#8b5cf6]">TBA</h3>
+                </div>
+                <div class="glass p-8 rounded-3xl border-b-4 border-[#06b6d4] hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">Price (USD)</p>
+                    <h3 id="stat-price" class="text-2xl font-meme text-[#06b6d4]">TBA</h3>
+                </div>
+                <div class="glass p-8 rounded-3xl border-b-4 border-[#8b5cf6] hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">Liquidity</p>
+                    <h3 id="stat-liquidity" class="text-2xl font-meme text-[#8b5cf6]">TBA</h3>
+                </div>
+                <div class="glass p-8 rounded-3xl border-b-4 border-[#06b6d4] hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">24h Volume</p>
+                    <h3 id="stat-volume" class="text-2xl font-meme text-[#06b6d4]">TBA</h3>
+                </div>
+            </div>
+
+            <div class="glass rounded-[3rem] p-8 h-[600px] overflow-hidden border-2 border-white/10 shadow-2xl flex flex-col justify-center items-center relative">
+                <!-- Glowing Accent Circles -->
+                <div class="absolute w-[300px] h-[300px] bg-[#8b5cf6]/10 rounded-full blur-[80px] top-1/4 left-1/4 animate-pulse"></div>
+                <div class="absolute w-[300px] h-[300px] bg-[#06b6d4]/10 rounded-full blur-[80px] bottom-1/4 right-1/4 animate-pulse"></div>
+
+                <!-- Card Content -->
+                <div class="z-10 text-center space-y-6 max-w-lg">
+                    <div class="w-24 h-24 rounded-full bg-[#8b5cf6]/10 border-2 border-[#8b5cf6] flex items-center justify-center mx-auto animate-bounce shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+                        <span class="text-5xl">📈</span>
+                    </div>
+                    <h3 class="text-3xl md:text-5xl font-meme text-white uppercase tracking-wider">CHART GOING LIVE SOON</h3>
+                    <p class="text-lg text-gray-400 leading-relaxed font-medium">
+                        The liquidity pool hasn't launched yet. Once $PAWS launches on Pump.fun & Raydium, the real-time DEXScreener chart will appear here immediately.
+                    </p>
+                    <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <a href="https://t.me/DiamondPawsToken" target="_blank"
+                            class="bg-meme-gradient px-8 py-4 rounded-2xl font-meme text-lg text-white hover:scale-105 transition-transform shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+                            JOIN TELEGRAM FOR LAUNCH
+                        </a>
+                        <a href="https://x.com/PawsofDiamond" target="_blank"
+                            class="glass border-white/20 px-8 py-4 rounded-2xl font-meme text-lg text-white hover:bg-white/10 transition-colors">
+                            FOLLOW X UPDATES
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TOKEN / MECHANICS -->
+    <section id="mechanics" class="py-24 bg-meme-gradient text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-8xl font-meme mb-4">CORE VALUES</h2>
+                <p class="text-xl font-bold opacity-90 uppercase tracking-widest">The DiamondPaws Manifesto
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-[#8b5cf6] hover:bg-black/80 hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">💎</div>
+                        <h4 class="font-meme text-xl mb-2 text-[#8b5cf6]">DIAMOND HANDS</h4>
+                        <p class="text-sm opacity-90">No paper hands. No fear. We stand tall through every market fluctuation and refuse to fold under pressure.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-[#06b6d4] hover:bg-black/80 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🤝</div>
+                        <h4 class="font-meme text-xl mb-2 text-[#06b6d4]">COMMUNITY FIRST</h4>
+                        <p class="text-sm opacity-90">Loyalty is our currency. The strength of the pack is built on the unity, trust, and shared conviction of its holders.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-[#8b5cf6] hover:bg-black/80 hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🚀</div>
+                        <h4 class="font-meme text-xl mb-2 text-[#8b5cf6]">LONG-TERM VISION</h4>
+                        <p class="text-sm opacity-90">We aren't here for quick flips. We are building a movement designed to stay in the game long enough to win.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-[#06b6d4] hover:bg-black/80 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🌕</div>
+                        <h4 class="font-meme text-xl mb-2 text-[#06b6d4]">JOURNEY TOGETHER</h4>
+                        <p class="text-sm opacity-90">Conquering the moon is not a dream, it's our destination. We keep moving forward as one pack to conquer the stars.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SHOWCASE (PREMIUM CAROUSEL) -->
+    <section class="py-32 bg-dark relative overflow-hidden" id="gallery">
+        <!-- Dynamic Background Layer -->
+        <div class="absolute inset-0 opacity-20 z-0">
+            <img src="images/paws.jpg" class="w-full h-full object-cover blur-sm scale-110" alt="">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark via-transparent to-dark"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-24">
+                <div class="inline-block px-4 py-1 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 text-[#8b5cf6] text-xs font-bold tracking-[0.3em] uppercase mb-4">
+                    Visual Archive
+                </div>
+                <h2 class="text-5xl md:text-7xl font-meme text-white tracking-widest uppercase mb-6">
+                    <span class="text-[#06b6d4]">$PAWS</span> GALLERY
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#8b5cf6] to-transparent mx-auto"></div>
+            </div>
+        </div>
+
+        <!-- Standardized Showcase Slider -->
+        <div class="showcase-outer w-full overflow-hidden pb-32">
+            <div class="swiper showcase-swiper relative">
+                <div class="swiper-wrapper items-center">
+                <!-- Card 1 -->
+                <div class="swiper-slide w-[85vw] md:w-[600px]">
+                    <div class="showcase-card relative h-[400px] md:h-[550px] rounded-[3rem] overflow-hidden group border border-white/10 glass transition-all duration-700">
+                        <img src="images/meme1.jpg" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h4 class="text-3xl font-meme text-white mb-2 uppercase">Paws Up</h4>
+                            <p class="text-[#8b5cf6] font-bold tracking-widest text-sm uppercase mb-4">THE RALLYING CRY</p>
+                            <div class="h-0.5 w-0 group-hover:w-32 bg-[#8b5cf6] transition-all duration-700"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="swiper-slide w-[85vw] md:w-[600px]">
+                    <div class="showcase-card relative h-[400px] md:h-[550px] rounded-[3rem] overflow-hidden group border border-white/10 glass transition-all duration-700">
+                        <img src="images/meme2.jpg" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h4 class="text-3xl font-meme text-white mb-2 uppercase">Never Fold</h4>
+                            <p class="text-[#06b6d4] font-bold tracking-widest text-sm uppercase mb-4">THE COMMUNITY SLOGAN</p>
+                            <div class="h-0.5 w-0 group-hover:w-32 bg-[#06b6d4] transition-all duration-700"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="swiper-slide w-[85vw] md:w-[600px]">
+                    <div class="showcase-card relative h-[400px] md:h-[550px] rounded-[3rem] overflow-hidden group border border-white/10 glass transition-all duration-700">
+                        <img src="images/meme3.jpg" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h4 class="text-3xl font-meme text-white mb-2 uppercase">Hold. Hunt. Moon.</h4>
+                            <p class="text-[#8b5cf6] font-bold tracking-widest text-sm uppercase mb-4">THE PACK MISSION</p>
+                            <div class="h-0.5 w-0 group-hover:w-32 bg-[#8b5cf6] transition-all duration-700"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Custom Controls Wrapped in Container -->
+        <div class="container mx-auto px-4 -mt-12 mb-12 relative z-20">
+            <div class="flex items-center justify-center gap-12">
+                <div class="showcase-prev w-16 h-16 rounded-full border border-white/20 flex items-center justify-center cursor-pointer transition-all hover:bg-[#8b5cf6] hover:text-white hover:border-transparent group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform group-hover:-translate-x-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                </div>
+                <div class="showcase-pagination !w-auto bottom-auto relative"></div>
+                <div class="showcase-next w-16 h-16 rounded-full border border-white/20 flex items-center justify-center cursor-pointer transition-all hover:bg-[#8b5cf6] hover:text-white hover:border-transparent group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform group-hover:translate-x-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+            .showcase-swiper {
+                overflow: visible !important;
+            }
+            .showcase-card {
+                transform: scale(0.85);
+                opacity: 0.3;
+                transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+            }
+            .swiper-slide-active .showcase-card {
+                transform: scale(1);
+                opacity: 1;
+                filter: none;
+                box-shadow: 0 0 50px rgba(139, 92, 246, 0.2);
+            }
+            .showcase-pagination .swiper-pagination-bullet {
+                background: white !important;
+                opacity: 0.2;
+                width: 10px;
+                height: 10px;
+                margin: 0 12px !important;
+                transition: all 0.4s ease;
+            }
+            .showcase-pagination .swiper-pagination-bullet-active {
+                opacity: 1;
+                background: #8b5cf6 !important;
+                width: 45px;
+                border-radius: 5px;
+                box-shadow: 0 0 20px #8b5cf6;
+            }
+        </style>
+    </section>
+
+    <!-- 6. ROADMAP -->
+    <section id="roadmap" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-6xl font-meme text-center mb-20">THE <span class="text-[#06b6d4]">JOURNEY</span>
+            </h2>
+            <div class="flex flex-col gap-12 max-w-5xl mx-auto">
+                <div
+                    class="glass rounded-[3rem] border-l-8 border-[#8b5cf6] hover:shadow-[0_0_40px_rgba(139,92,246,0.3)] transition-shadow duration-300 group">
+                    <div
+                        class="flex flex-col md:flex-row gap-8 items-center p-10 transform transition-transform duration-300 hover:-translate-y-2">
+                        <div
+                            class="text-7xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">
+                            🐾</div>
+                        <div>
+                            <h3 class="text-3xl font-meme mb-2 text-[#8b5cf6]">PHASE 1: THE PACK ASSEMBLES</h3>
+                            <p
+                                class="text-lg text-white/80 italic group-hover:text-white transition-colors duration-300">
+                                Deploying the $PAWS contract, launching our official communication channels, and gathering the initial pack of fearless believers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="glass rounded-[3rem] border-l-8 border-[#06b6d4] ml-0 md:ml-12 hover:shadow-[0_0_40px_rgba(6,182,212,0.3)] transition-shadow duration-300 group">
+                    <div
+                        class="flex flex-col md:flex-row gap-8 items-center p-10 transform transition-transform duration-300 hover:-translate-y-2">
+                        <div
+                            class="text-7xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">
+                            💎</div>
+                        <div>
+                            <h3 class="text-3xl font-meme mb-2 text-[#06b6d4]">PHASE 2: THE HUNT BEGINS</h3>
+                            <p
+                                class="text-lg text-white/80 italic group-hover:text-white transition-colors duration-300">
+                                Launching the liquidity pool, establishing tracking listings, and expanding our reach across the Solana ecosystem with viral community conviction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="glass rounded-[3rem] border-l-8 border-[#8b5cf6] ml-0 md:ml-24 hover:shadow-[0_0_40px_rgba(139,92,246,0.3)] transition-shadow duration-300 group">
+                    <div
+                        class="flex flex-col md:flex-row gap-8 items-center p-10 transform transition-transform duration-300 hover:-translate-y-2">
+                        <div
+                            class="text-7xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">
+                            🌕</div>
+                        <div>
+                            <h3 class="text-3xl font-meme mb-2 text-[#8b5cf6]">PHASE 3: MOON ASCENSION</h3>
+                            <p
+                                class="text-lg text-white/80 italic group-hover:text-white transition-colors duration-300">
+                                Reaching the outer limits of the crypto world. Establishing $PAWS as the ultimate symbol of community strength and unwavering patience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SOCIAL PROOF SATIRE -->
+    <section class="py-24 bg-[#8b5cf6] text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-meme text-center mb-12 uppercase">PACK PRINCIPLES</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="bg-black p-8 rounded-2xl border-4 border-white rotate-1 hover:-translate-y-3 hover:rotate-0 hover:shadow-[10px_10px_0px_0px_rgba(255,255,255,1)] transition-all duration-300 group">
+                    <h4 class="text-xl font-black mb-4 uppercase group-hover:text-[#8b5cf6] transition-colors">STAY LOYAL</h4>
+                    <p class="text-sm font-bold opacity-60 md:opacity-100 md:text-gray-300">We don't leave the pack. We build in the chaos and stand tall where others fold.</p>
+                </div>
+                <div
+                    class="bg-black p-8 rounded-2xl border-4 border-white -rotate-1 hover:-translate-y-3 hover:rotate-0 hover:shadow-[10px_10px_0px_0px_rgba(255,255,255,1)] transition-all duration-300 group">
+                    <h4 class="text-xl font-black mb-4 uppercase group-hover:text-[#8b5cf6] transition-colors">
+                        SPREAD STRENGTH</h4>
+                    <p class="text-sm font-bold opacity-60 md:opacity-100 md:text-gray-300">While others panic and spread fear, we spread conviction. Conviction is our superpower.</p>
+                </div>
+                <div
+                    class="bg-black p-8 rounded-2xl border-4 border-white rotate-2 hover:-translate-y-3 hover:rotate-0 hover:shadow-[10px_10px_0px_0px_rgba(255,255,255,1)] transition-all duration-300 group">
+                    <h4 class="text-xl font-black mb-4 uppercase group-hover:text-[#8b5cf6] transition-colors">KEEP PUSHING</h4>
+                    <p class="text-sm font-bold opacity-60 md:opacity-100 md:text-gray-300">Every dip is an opportunity to strengthen the pack. We never stop moving towards the moon.</p>
+                </div>
+            </div>
+            <p class="text-center mt-10 text-xs font-bold opacity-50 uppercase tracking-widest">OBSERVED AND HELD SINCE INCEPTION</p>
+        </div>
+    </section>
+
+    <section id="buy" class="py-24 bg-dark">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-5xl font-meme text-center mb-16 underline decoration-[#06b6d4]">HOW TO JOIN ($PAWS)</h2>
+            <div class="space-y-6">
+                <!-- Contract Address Box -->
+                <div
+                    class="glass flex flex-col items-center justify-center border-[#8b5cf6] p-8 rounded-3xl mb-8 group hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-shadow">
+                    <h4 class="text-2xl font-meme mb-3 text-[#8b5cf6]">THE OFFICIAL CONTRACT</h4>
+                    <pre class="bg-black/50 p-4 rounded-xl text-[#8b5cf6] font-bold break-all whitespace-pre-wrap text-center select-all cursor-pointer hover:bg-[#8b5cf6] hover:text-black transition-colors"
+                        onclick="navigator.clipboard.writeText('TO BE ANNOUNCED'); alert('Contract Address will be announced at launch! Join Telegram to get notified.');">TO BE ANNOUNCED</pre>
+                    <p class="text-xs opacity-50 mt-3">(Click to copy the CA)</p>
+                </div>
+
+                <div
+                    class="glass flex gap-6 items-start group hover:bg-white/5 hover:border-[#8b5cf6] hover:shadow-[0_0_30px_rgba(139,92,246,0.2)] border border-white/5 transition-colors transition-shadow duration-300 p-8 rounded-3xl">
+                    <div
+                        class="bg-[#8b5cf6] text-white w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-meme text-2xl group-hover:rotate-6 group-hover:scale-110 shadow-lg transition-transform duration-300">
+                        1</div>
+                    <div>
+                        <h4 class="text-2xl font-meme mb-2 group-hover:text-[#8b5cf6] transition-colors duration-300">
+                            PREPARE WALLET</h4>
+                        <p class="text-white/70 group-hover:text-white transition-colors duration-300">Download Phantom or Solflare wallet and load it with SOL. The journey requires fuel.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass flex gap-6 items-start group hover:bg-white/5 hover:border-[#06b6d4] hover:shadow-[0_0_30px_rgba(6,182,212,0.2)] border border-white/5 transition-colors transition-shadow duration-300 p-8 rounded-3xl">
+                    <div
+                        class="bg-[#06b6d4] text-white w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-meme text-2xl group-hover:-rotate-6 group-hover:scale-110 shadow-lg transition-transform duration-300">
+                        2</div>
+                    <div>
+                        <h4 class="text-2xl font-meme mb-2 group-hover:text-[#06b6d4] transition-colors duration-300">
+                            JOIN THE PACK</h4>
+                        <p class="text-white/70 group-hover:text-white transition-colors duration-300">Follow our X and join the official Telegram channel to get the CA the second it drops.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass flex gap-6 items-start group hover:bg-white/5 hover:border-[#8b5cf6] hover:shadow-[0_0_30px_rgba(139,92,246,0.2)] border border-white/5 transition-colors transition-shadow duration-300 p-8 rounded-3xl">
+                    <div
+                        class="bg-[#8b5cf6] text-white w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-meme text-2xl group-hover:rotate-12 group-hover:scale-110 shadow-lg transition-transform duration-300">
+                        3</div>
+                    <div>
+                        <h4 class="text-2xl font-meme mb-2 group-hover:text-[#8b5cf6] transition-colors duration-300">
+                            HOLD & HUNT</h4>
+                        <p class="text-white/70 group-hover:text-white transition-colors duration-300">Swap your SOL for $PAWS on Raydium or Jupiter at launch, and hold with diamond paws.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="py-24 bg-dark">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-4xl font-meme text-center mb-12 uppercase">PACK BRIEFING</h2>
+            <div class="space-y-4">
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white open:text-black transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        WHAT IS DIAMONDPAWS ($PAWS)?
+                        <span class="text-[#8b5cf6] group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="DiamondPaws ($PAWS) is a movement built on loyalty, community, and the belief that true success belongs to those who stay in the game long enough to achieve it. We stand strong, hunt opportunities, and never fold.">
+                    </div>
+                </details>
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white open:text-black transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        WHEN IS THE LAUNCH?
+                        <span class="text-[#8b5cf6] group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="The launch is happening soon! The official contract address and liquidity pool details will be announced on our official Telegram and X channels first. Stay tuned to avoid scams.">
+                    </div>
+                </details>
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white open:text-black transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        IS THE TOKEN SAFE?
+                        <span class="text-[#06b6d4] group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="Our contract is built with transparency and community safety in mind. Join our Telegram to review all launch and contract safety audits as they go live. No mint authority, LP will be burned.">
+                    </div>
+                </details>
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white open:text-black transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        WHERE CAN I HANG OUT?
+                        <span class="text-[#06b6d4] group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="Follow us on X and join our Telegram. That's where the pack gathers, shares memes, and plans the moon mission. We hunt together.">
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FINAL CTA STRIP -->
+    <section class="py-20 bg-black overflow-hidden relative border-t border-b border-[#8b5cf6]/20">
+        <div class="absolute inset-0 opacity-10 animate-pulse bg-meme-gradient"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-5xl md:text-9xl font-meme mb-10 italic">PAWS UP. DIAMOND STRONG. MOON BOUND.</h2>
+            <a href="https://t.me/DiamondPawsToken" target="_blank">
+                <button
+                    class="bg-white text-black px-16 py-8 rounded-[2rem] font-meme text-3xl hover:bg-[#8b5cf6] hover:text-white hover:scale-110 transition-all shadow-[0_0_50px_rgba(139,92,246,0.4)]">
+                    JOIN THE PACK
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="pt-24 pb-12 bg-dark border-t border-white/10 relative overflow-hidden">
+        <div
+            class="absolute -top-1/3 -left-1/3 w-[800px] h-[800px] bg-[#8b5cf6]/05 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div
+                class="grid md:grid-cols-4 gap-12 text-center md:text-left items-center md:items-start border-b border-white/10 pb-12 mb-12">
+
+                <div class="md:col-span-1 flex flex-col items-center md:items-start">
+                    <img src="images/paws.jpg" alt="PAWS Footer Logo"
+                        class="w-24 h-24 rounded-full border border-[#8b5cf6]/50 shadow-[0_0_25px_rgba(139,92,246,0.4)] mb-6 pulse-glow">
+                    <div
+                        class="text-4xl font-meme bg-clip-text text-transparent bg-gradient-to-r from-[#8b5cf6] to-[#06b6d4] mb-2">
+                        $PAWS</div>
+                    <p class="text-sm opacity-50 font-bold uppercase tracking-widest italic text-center md:text-left">DIAMOND PAWS NEVER FOLD
+                    </p>
+                </div>
+
+                <div class="md:col-span-1">
+                    <h5
+                        class="font-meme text-lg text-[#8b5cf6] mb-6 underline underline-offset-8 decoration-[#8b5cf6]/50">
+                        NAVIGATION</h5>
+                    <ul class="space-y-4 font-bold text-sm tracking-widest uppercase opacity-70">
+                        <li><a href="#about" class="hover:text-[#8b5cf6] transition-colors">The Pack</a></li>
+                        <li><a href="#chart" class="hover:text-[#8b5cf6] transition-colors">Chart</a></li>
+                        <li><a href="#mechanics" class="hover:text-[#8b5cf6] transition-colors">Values</a></li>
+                        <li><a href="#roadmap" class="hover:text-[#8b5cf6] transition-colors">Roadmap</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-1">
+                    <h5
+                        class="font-meme text-lg text-[#8b5cf6] mb-6 underline underline-offset-8 decoration-[#8b5cf6]/50">
+                        COMMS</h5>
+                    <div class="flex justify-center md:justify-start gap-6">
+                        <a href="https://t.me/DiamondPawsToken" target="_blank"
+                            class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-[#8b5cf6] hover:text-white transition-all transform hover:scale-110 shadow-lg">
+                            <span class="text-xl">✈️</span>
+                        </a>
+                        <a href="https://x.com/PawsofDiamond" target="_blank"
+                            class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-[#8b5cf6] hover:text-white transition-all transform hover:scale-110 shadow-lg">
+                            <span class="text-xl">𝕏</span>
+                        </a>
+                        <a href="https://dexscreener.com" target="_blank"
+                            class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-[#8b5cf6] hover:text-white transition-all transform hover:scale-110 shadow-lg">
+                            <span class="text-xl">📈</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-1">
+                    <h5
+                        class="font-meme text-lg text-[#8b5cf6] mb-6 underline underline-offset-8 decoration-[#8b5cf6]/50">
+                        DISCLAIMER</h5>
+                    <p class="text-xs opacity-40 leading-relaxed uppercase border-l-2 border-[#8b5cf6] pl-4">
+                        $PAWS is a narrative-driven project celebrating community conviction and strength. High risk, high conviction, no paper hands. Not financial advice.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-center text-[10px] opacity-30 tracking-[0.5em] uppercase px-4 font-bold">
+                <p>2026 $PAWS PACK OPERATIONS</p>
+                <p>STATUS: DIAMOND HANDED 💎</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()" class="cursor-zoom-out backdrop-blur-md">
+        <div id="lightbox-content"
+            class="max-w-[90vw] max-h-[90vh] rounded-[2rem] overflow-hidden shadow-[0_0_100px_rgba(139,92,246,0.4)] border border-white/20 transform scale-90 transition-transform duration-300">
+            <img id="lightbox-img" src="" alt="Enlarged Archive" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const preloaderText = document.getElementById('preloader-text');
+
+            // Animate text first
+            gsap.to(preloaderText, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power4.out"
+            });
+
+            // Fade out preloader
+            setTimeout(() => {
+                preloader.classList.add('opacity-0', 'pointer-events-none');
+                // Body reveal
+                gsap.from("nav", { y: -100, opacity: 0, duration: 1, ease: "power4.out" });
+                gsap.from("section", { opacity: 0, y: 50, duration: 1, stagger: 0.2, ease: "power4.out" });
+            }, 2000);
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const menu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu(show) {
+            if (show) {
+                menu.classList.remove('hidden');
+                setTimeout(() => {
+                    menu.classList.add('flex');
+                    menu.classList.remove('opacity-0');
+                    menu.classList.add('opacity-100');
+                }, 10);
+            } else {
+                menu.classList.remove('opacity-100');
+                menu.classList.add('opacity-0');
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                    menu.classList.remove('flex');
+                }, 500);
+            }
+        }
+
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        menuLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+        // Swiper Initialization
+        const swiper = new Swiper('.showcase-swiper', {
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            spaceBetween: 30,
+            loop: true,
+            pagination: {
+                el: '.showcase-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.showcase-next',
+                prevEl: '.showcase-prev',
+            },
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+        });
+
+        // Typewriter Effect for FAQ
+        const typewriters = document.querySelectorAll('[data-typewriter]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const text = entry.target.getAttribute('data-typewriter');
+                    entry.target.innerHTML = '';
+                    let i = 0;
+                    const interval = setInterval(() => {
+                        if (i < text.length) {
+                            entry.target.innerHTML += text.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(interval);
+                        }
+                    }, 20);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        typewriters.forEach(t => observer.observe(t));
+
+        // Lightbox Logic
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lb.style.display = 'flex';
+            setTimeout(() => lb.classList.add('opacity-100'), 10);
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.style.display = 'none';
+        }
+
+        // Set live stats to TBA since token hasn't launched yet
+        async function fetchStats() {
+            document.getElementById('stat-mcap').innerText = 'TBA';
+            document.getElementById('stat-price').innerText = 'TBA';
+            document.getElementById('stat-liquidity').innerText = 'TBA';
+            document.getElementById('stat-volume').innerText = 'TBA';
+        }
+        
+        fetchStats();
+
+    </script>
+</body>
+
+</html>
